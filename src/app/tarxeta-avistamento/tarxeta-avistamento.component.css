@@ -1,0 +1,75 @@
+/* Estilo y estructura de la tarxeta */
+.tarxeta {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    /* Sombra */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+    display: flex;
+    flex-direction: column;
+    /* Efecto de hover para indicar interactividad */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+}
+
+.tarxeta:hover {
+    transform: translateY(-3px); /* Se levanta ligeramente */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen de la tarxeta */
+.tarxeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Área de contenido textual */
+.info {
+    padding: 1rem;
+}
+
+/* Título de la tarjeta */
+.info h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #212121;
+}
+
+/* Estilo para las notas opcionales */
+.notas {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.8rem;
+    border-top: 1px solid #eee;
+    padding-top: 0.5rem;
+}
+
+
+/* Indicador del estado de conservación */
+.estado {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Perigo Baixo (Verde Suave) */
+.perigo-baixo {
+    background-color: #e8f5e9;
+    color: #388e3c;
+}
+
+/* Perigo Medio (Naranja/Ámbar Suave) */
+.perigo-medio {
+    background-color: #fff8e1;
+    color: #ffb300;
+}
+
+/* Perigo Alto (Rojo de Acento del Logo) */
+.perigo-alto {
+    background-color: #ffcdd2;
+    color: #d32f2f;
+}

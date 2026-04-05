@@ -1,0 +1,32 @@
+<section class="galeria-avistamentos">
+    <h2>Galería de Avistamentos</h2>
+
+    <div class="filtros-panel">
+        <select [(ngModel)]="criterio">
+            <option value="nome">Nome común</option>
+            <option value="cientifico">Nome científico</option>
+            <option value="data">Data</option>
+            <option value="usuario">Usuario</option>
+            <option value="estado">Estado de conservación</option>
+        </select>
+
+        <input type="text" *ngIf="criterio === 'nome' || criterio === 'cientifico' || criterio === 'usuario'" 
+               [(ngModel)]="filtroTexto" placeholder="Buscar...">
+
+        <div *ngIf="criterio === 'data'" class="datas-input">
+            <label>Inicio: <input type="date" [(ngModel)]="dataInicio"></label>
+            <label>Fin: <input type="date" [(ngModel)]="dataFin"></label>
+        </div>
+
+        <select *ngIf="criterio === 'estado'" [(ngModel)]="filtroEstado">
+            <option value="">Tódolos estados</option>
+            <option *ngFor="let est of estados" [value]="est">{{est}}</option>
+        </select>
+
+        <button (click)="limparFiltros()">Reiniciar Filtros</button> </div>
+
+    <div class="grid-avistamentos">
+        <app-tarxeta-avistamento *ngFor="let item of avistamentosFiltrados" [avistamento]="item">
+        </app-tarxeta-avistamento>
+    </div>
+</section>

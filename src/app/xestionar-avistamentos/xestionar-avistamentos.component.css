@@ -1,0 +1,70 @@
+.xestion-container {
+    padding: 2rem;
+}
+
+.header-xestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.tabela-avistamentos {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-avistamentos th,
+.tabela-avistamentos td {
+    border: 10px solid #ddd;
+    padding: 10px;
+}
+
+.punteiro {
+    cursor: pointer;
+    background-color: #f8f9fa;
+}
+
+/* REQUISITO: 40x40 redondeada  */
+.img-miniatura {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.btn-crear {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Colores de los botones de acción de la captura */
+.accions {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.accions button {
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-modificar {
+    background-color: #5cb85c;
+}
+
+.btn-eliminar {
+    background-color: #d9534f;
+}
+
+.btn-consultar {
+    background-color: #0275d8;
+}

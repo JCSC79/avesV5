@@ -1,0 +1,24 @@
+<app-cabeceira></app-cabeceira>
+
+<app-barra-navegacion 
+    [seccionActiva]="vistaActual" 
+    (cambioSeccion)="navegar($event)">
+</app-barra-navegacion>
+
+<main>
+    <app-ultimos-avistamentos 
+        *ngIf="vistaActual === 'inicio'" 
+        [avistamentos]="avistamentos">
+    </app-ultimos-avistamentos>
+
+    <app-avistamentos 
+        *ngIf="vistaActual === 'avistamentos'" 
+        [avistamentos]="avistamentos">
+    </app-avistamentos>
+
+    <app-xestionar-avistamentos 
+        *ngIf="vistaActual === 'xestionar'">
+    </app-xestionar-avistamentos>
+</main>
+
+<app-pe-paxina></app-pe-paxina>

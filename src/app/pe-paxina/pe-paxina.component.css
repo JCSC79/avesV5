@@ -1,0 +1,19 @@
+.pe-paxina {
+    width: 100%;
+    padding: 1.5rem;    
+    background-color: #1c1c1c;
+    color: white;
+    margin-top: 2rem;  
+    text-align: center;
+    font-size: 1.2rem;  
+    /* Layout CSS: Mantener el CSS Grid para las 3 columnas de información */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.pe-paxina p {
+    margin: 0;
+    /* Fuente ligeramente más clara para contraste */
+    color: #cccccc; 
+}

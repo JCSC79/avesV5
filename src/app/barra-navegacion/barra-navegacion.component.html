@@ -1,0 +1,20 @@
+<nav class="barra-navegacion">
+    <ul>
+        <li>
+            <a href="javascript:void(0)" 
+               (click)="onNavegar('inicio')" 
+               [class.activa]="seccionActiva === 'inicio'">Inicio</a>
+        </li>
+        <li>
+            <a href="javascript:void(0)" 
+               (click)="onNavegar('avistamentos')" 
+               [class.activa]="seccionActiva === 'avistamentos' || seccionActiva === 'xestionar'">Avistamentos</a>
+        </li>
+
+        <li *ngIf="seccionActiva === 'avistamentos' || seccionActiva === 'xestionar'">
+            <a href="javascript:void(0)" 
+               (click)="onNavegar('xestionar')" 
+               [class.activa]="seccionActiva === 'xestionar'">Xestionar avistamentos</a>
+        </li>
+    </ul>
+</nav>

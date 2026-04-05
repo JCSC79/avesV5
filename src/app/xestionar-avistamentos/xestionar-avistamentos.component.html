@@ -1,0 +1,86 @@
+<section class="xestion-container">
+    <div class="header-xestion">
+        <h2>Xestión de avistamentos</h2>
+        <button class="btn-crear" (click)="abrirFormularioCrear()">Rexistrar novo avistamento</button>
+    </div>
+
+    <app-crear-avistamento 
+        *ngIf="amosarCrear" 
+        (pechar)="pecharFormularioCrear()">
+    </app-crear-avistamento>
+
+    <app-modificar-avistamento 
+        *ngIf="amosarModificar" 
+        [avistamentoAEditar]="seleccionado"
+        (pechar)="pecharFormularioModificar()">
+    </app-modificar-avistamento>
+
+    <app-eliminar-avistamento
+        *ngIf="amosarEliminar"
+        [avistamentoAEliminar]="seleccionado"
+        (pechar)="pecharFormularioEliminar()">
+    </app-eliminar-avistamento>
+
+    <app-consultar-avistamento 
+        *ngIf="amosarConsultar" 
+        [avistamento]="seleccionado" 
+        (pechar)="pecharFormularioConsultar()">
+    </app-consultar-avistamento>
+
+    <table class="tabela-avistamentos">
+        <thead>
+            <tr>
+                <th (click)="ordenar('id')" class="punteiro">
+                    ID <span *ngIf="campoActual === 'id'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th>Imaxe</th>
+                <th (click)="ordenar('nome')" class="punteiro">
+                    Nome común <span *ngIf="campoActual === 'nome'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th (click)="ordenar('nomeCientifico')" class="punteiro">
+                    Nome científico <span *ngIf="campoActual === 'nomeCientifico'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th (click)="ordenar('data')" class="punteiro">
+                    Data <span *ngIf="campoActual === 'data'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th (click)="ordenar('lugar')" class="punteiro">
+                    Lugar <span *ngIf="campoActual === 'lugar'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th (click)="ordenar('exemplares')" class="punteiro">
+                    Exemplares <span *ngIf="campoActual === 'exemplares'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th (click)="ordenar('usuario')" class="punteiro">
+                    Usuario <span *ngIf="campoActual === 'usuario'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th (click)="ordenar('estado')" class="punteiro">
+                    Estado <span *ngIf="campoActual === 'estado'">{{ ascendente ? '🔺' : '🔻' }}</span>
+                </th>
+                <th>Notas</th>
+                <th>Accións</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let ave of avistamentosOrdenados">
+                <td>{{ ave.id }}</td>
+                <td>
+                    <img [src]="ave.imaxe" [alt]="ave.nome" class="img-miniatura">
+                </td>
+                <td>{{ ave.nome }}</td>
+                <td><i>{{ ave.nomeCientifico }}</i></td> 
+                <td>{{ ave.data | date:'dd/MM/yyyy' }} as {{ ave.data | date:'HH:mm' }}</td> 
+                <td>{{ ave.lugar }}</td>
+                <td>{{ ave.exemplares }}</td>
+                <td>{{ ave.usuario }}</td>
+                <td>{{ ave.estado }}</td>
+                <td>
+                    {{ ave.notas ? (ave.notas.substring(0, 20) + (ave.notas.length > 20 ? '...' : '')) : '' }}
+                </td>
+                <td class="accions">
+                    <button class="btn-modificar" title="Modificar" (click)="abrirFormularioModificar(ave)">✏️</button>
+                    <button class="btn-eliminar" title="Eliminar" (click)="abrirFormularioEliminar(ave)">🗑️</button>
+                    <button class="btn-consultar" title="Consultar" (click)="abrirFormularioConsultar(ave)">🔍</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>

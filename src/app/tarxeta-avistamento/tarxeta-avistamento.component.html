@@ -1,0 +1,31 @@
+<article class="tarxeta">
+    <img [src]="avistamento.imaxe" [alt]="avistamento.nome" />
+
+    <div class="info">
+        <h3>{{ avistamento.nome }}</h3>
+        <p>
+            <strong>Científico:</strong> {{ avistamento.nomeCientifico }}
+        </p>
+        <p>
+            <strong>Lugar:</strong> {{ avistamento.lugar }}
+        </p>
+        <p>
+            <strong>Exemplares:</strong> {{ avistamento.exemplares }}
+        </p>
+        <p>
+            <strong>Usuario:</strong> {{ avistamento.usuario }}
+        </p>
+
+        <p>
+            <strong>Data:</strong> {{ avistamento.data | date:'dd/MM/yyyy' }} ás {{ avistamento.data | date:'HH:mm' }}
+        </p>
+
+        <span class="estado" [class]="avistamento.estado">
+            {{ avistamento.estado }}
+        </span>
+
+        <p *ngIf="avistamento.notas" class="notas">
+            * {{ avistamento.notas }}
+        </p>
+    </div>
+</article>

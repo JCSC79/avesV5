@@ -1,0 +1,62 @@
+/* Contenedor principal de la sección de últimos avistamentos */
+.avistamentos {
+    width: 100%;
+}
+
+/* Grilla responsiva para situar las tarjetas de avistamentos */
+.grid-avistamentos {
+    margin-top: 1.5rem;
+    display: grid;
+    /* Cada columna de la grilla tendrá tantas columnas como sea posible en la pantalla, cada una con un largo mínimo de 260px y un máximo de 1fr (puede expandirse proporcionalmente para ocupar todo el espacio disponible) */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Estilo y estructura de la tarjeta que muestra un avistamento (es, a la vez, un contenedor flex de los datos del avistamento) */
+.tarxeta {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagen de la tarjeta: cubre el cuadro y mantiene la proporción */
+.tarxeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Área de contenido textual y metadatos dentro de la tarjeta */
+.info {
+    padding: 1rem;
+}
+
+/* Indicador visual del estado de conservación del avistamento */
+.estado {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Estados de conservación */
+.perigo-baixo {
+    background-color: #c8e6c9;
+    color: #1b5e20;
+}
+
+.perigo-medio {
+    background-color: #fff3cd;
+    color: #8a6d3b;
+}
+
+.perigo-alto {
+    background-color: #f8d7da;
+    color: #721c24;
+}

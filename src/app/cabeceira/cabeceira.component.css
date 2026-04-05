@@ -1,0 +1,28 @@
+.cabeceira {
+    width: 100%;
+    display: flex;
+    /* Alineación de los elementos (imagen y título) */
+    align-items: center; 
+    /* Espacio entre el logo y el título */
+    gap: 1.5rem;     
+    /* Relleno interno */
+    padding: 1rem 2rem;
+    background-color: #212121;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.cabeceira h1 {
+    font-size: 3.1rem;
+    margin: 0;
+}
+
+/* LOGO */
+.logo {
+    /* Tamaño fijo (cuadrado)*/
+    height: 80px; 
+    width: 80px;
+    object-fit: contain;
+    /* Bordes redondeados */
+    border-radius: 8px; 
+}

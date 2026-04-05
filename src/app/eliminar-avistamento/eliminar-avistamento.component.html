@@ -1,0 +1,20 @@
+<div class="capa-emergente">
+    <div class="ventana-confirmacion">
+        <h2 class="titulo-alerta">⚠️ Confirmar eliminación</h2>
+        
+        <p>Estás a punto de eliminar permanentemente o seguinte rexistro:</p>
+        
+        <div class="info-borrado">
+            <p><strong>ID:</strong> {{ avistamentoAEliminar.id }}</p>
+            <p><strong>Ave:</strong> {{ avistamentoAEliminar.nome }}</p>
+            <p><strong>Lugar:</strong> {{ avistamentoAEliminar.lugar }}</p>
+        </div>
+
+        <p class="pregunta">¿Estás seguro de que desexas continuar?</p>
+
+        <div class="botones-accion">
+            <button class="btn-eliminar-confirm" (click)="confirmarBorrado()">SI</button>
+            <button class="btn-cancelar" (click)="cancelar()">NON</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="capa-emergente">
+    <div class="ventana-formulario">
+        <h2>Detalles do avistamento</h2>
+
+        <div class="info-borrado" *ngIf="avistamento">
+            <p><strong>ID Rexistro:</strong> {{ avistamento.id }}</p>
+            <p><strong>Nome común:</strong> {{ avistamento.nome }}</p>
+            <p><strong>Nome científico:</strong> <i>{{ avistamento.nomeCientifico }}</i></p>
+            <p><strong>Data e hora:</strong> {{ avistamento.data | date:'dd/MM/yyyy HH:mm' }}</p>
+            <p><strong>Lugar da observación:</strong> {{ avistamento.lugar }}</p>
+            <p><strong>Nº exemplares:</strong> {{ avistamento.exemplares }}</p>
+            <p><strong>Usuario:</strong> {{ avistamento.usuario }}</p>
+            <p><strong>Estado:</strong> {{ avistamento.estado }}</p>
+            <p><strong>Notas adicionais:</strong> {{ avistamento.notas || 'Sen notas' }}</p>
+        </div>
+
+        <div class="botones-accion">
+            <button type="button" class="btn-cancelar" (click)="pecharConsulta()">PECHAR</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+<section class="avistamentos">
+    <h2>Últimos avistamentos</h2>
+
+    <div class="grid-avistamentos">
+
+        <ng-container *ngFor="let avistamento of avistamentos">
+            <app-tarxeta-avistamento 
+                *ngIf="eRecente(avistamento)"
+                [avistamento]="avistamento"> 
+            </app-tarxeta-avistamento>
+        </ng-container>
+        
+    </div>
+</section>

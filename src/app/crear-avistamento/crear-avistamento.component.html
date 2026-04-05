@@ -1,0 +1,69 @@
+<div class="capa-emergente">
+    <div class="ventana-formulario">
+        <h2>Rexistrar novo avistamento</h2>
+
+        <form (ngSubmit)="aceptar()">
+            <div class="contenedor-campos">
+                
+                <div class="campo fila-completa">
+                    <label>ID Rexistro:</label>
+                    <input type="text" name="id" [(ngModel)]="novoAvistamento.id" disabled>
+                </div>
+
+                <div class="campo">
+                    <label>Nome común:</label>
+                    <input type="text" name="nome" [(ngModel)]="novoAvistamento.nome" placeholder="Ex: Merlo">
+                </div>
+
+                <div class="campo">
+                    <label>Nome científico:</label>
+                    <input type="text" name="nomeCientifico" [(ngModel)]="novoAvistamento.nomeCientifico">
+                </div>
+
+                <div class="campo">
+                    <label>Data e hora:</label>
+                    <input type="datetime-local" name="data" [(ngModel)]="novoAvistamento.data">
+                </div>
+
+                <div class="campo">
+                    <label>Lugar da observación:</label>
+                    <input type="text" name="lugar" [(ngModel)]="novoAvistamento.lugar">
+                </div>
+
+                <div class="campo">
+                    <label>Nº de exemplares:</label>
+                    <input type="number" name="exemplares" [(ngModel)]="novoAvistamento.exemplares" min="1">
+                </div>
+
+                <div class="campo">
+                    <label>Usuario:</label>
+                    <input type="text" name="usuario" [(ngModel)]="novoAvistamento.usuario">
+                </div>
+
+                <div class="campo">
+                    <label>Imaxe (ruta):</label>
+                    <input type="text" name="imaxe" [(ngModel)]="novoAvistamento.imaxe" placeholder="media/img/nome-arquivo.jpg">
+                </div>
+
+                <div class="campo">
+                    <label>Estado de conservación:</label>
+                    <select name="estado" [(ngModel)]="novoAvistamento.estado">
+                        <option value="perigo-baixo">Perigo baixo</option>
+                        <option value="perigo-medio">Perigo medio</option>
+                        <option value="perigo-alto">Perigo alto</option>
+                    </select>
+                </div>
+
+                <div class="campo fila-completa">
+                    <label>Notas adicionais:</label>
+                    <textarea name="notas" [(ngModel)]="novoAvistamento.notas" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="botones-accion">
+                <button type="submit" class="btn-aceptar">ACEPTAR</button>
+                <button type="button" class="btn-cancelar" (click)="cancelar()">CANCELAR</button>
+            </div>
+        </form>
+    </div>
+</div>
